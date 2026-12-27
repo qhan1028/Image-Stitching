@@ -24,7 +24,7 @@ def parse_txt(path):
         data = [line for line in map(str, f)]
         focals = []
         for i in range(1, len(data)-1):
-            if data[i-1] is '\n' and data[i+1] is '\n':
+            if data[i-1] == '\n' and data[i+1] == '\n':
                 focals += [float(data[i])]
     return np.array(focals)
 

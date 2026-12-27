@@ -1,17 +1,14 @@
 # VFX Project 2 - Image Stitching
 
-## 0. Team Members
+> **Archived / Coursework Project:** NTU Digital Visual Effects (VFX) course project (2018–2019). Preserved for historical reference and no longer actively maintained.
 
-* 網媒碩一 r07944007 林良翰
-* 資工碩一 r07922100 楊力權
+## 1. Prerequisites
 
- ## 1. Prerequisites
-
-###  1.1. Camera
+### 1.1. Camera
 
 * Nikon D5100  &  NIKON AF-S DX NIKKOR 16-85mm f/3.5-5.6G ED VR
 
- ###  1.2. Environment
+### 1.2. Environment
 
 * macOS Sierra 10.12.6
 * Python ~= 3.6.2
@@ -23,7 +20,7 @@
 
 ## 2. Code Works
 
-###  2.1. Cyliner Warping
+### 2.1. Cyliner Warping
 
 * 首先把影像投影到圓柱座標上，讓之後的image matching只有平移(translation)的關係，方便進行操作。
 * 我們先用AutoStitch軟體得到每張影像大致的focal length，接著參考投影片中的圓柱座標公式，使用inverse warping求出對應的影像為何。
@@ -33,11 +30,11 @@
 * 利用課堂中所教授的Harris Corner Detection方法來完成Feature Detection。
 * 首先替所有點(pixel)計算其一次微分 $I_x, I_y$ 與二次微分 $I_x^2, I_y^2$，並使用Gaussian filter處理，然後求出corner response $R$，接著設定門檻值(threshold)，過濾掉corner response低於門檻值的點，然後對feature candidates計算出local maximum (以corner response當比較數值)，剩下的點即為求得的特徵點。
 
- ###  2.3. Feature Descriptor
+### 2.3. Feature Descriptor
 
 * 前一步驟找完特徵點後我們必須能有個描述特徵點的方法，才能在不同影像中找尋相似的特徵點，
 * 我們使用的為SIFT的descriptor (local descriptor)，找出每一個點的方向(Orientations)。
-* 首先對每個特徵點套上一個window，計算該window內特徵點的主要方向![img](file:////Users/Qhan/Library/Group%20Containers/UBF8T346G9.Office/msoclip1/01/clip_image001.png)(gradient方向)![img](file:////Users/Qhan/Library/Group%20Containers/UBF8T346G9.Office/msoclip1/01/clip_image002.png)為何，接著對特徵點套用一個16x16的window並根據前一步求出的主要方向旋轉，對旋轉完後的window所覆蓋的點計算local descriptor (4x4x8 = 128 維的向量)，而使用local descriptor的用意是為了讓特徵點能不受到旋轉(rotation)影響。
+* 首先對每個特徵點套上一個window，計算該window內特徵點的主要方向 $\theta$ (gradient方向) 為何，接著對特徵點套用一個16x16的window並根據前一步求出的主要方向旋轉，對旋轉完後的window所覆蓋的點計算local descriptor (4x4x8 = 128 維的向量)，而使用local descriptor的用意是為了讓特徵點能不受到旋轉(rotation)影響。
 
 ###  2.4. Feature Matching
 
@@ -136,7 +133,7 @@
 
 ## 4. Other Code Works
 
-###   4.1. Visualize Features
+### 4.1. Visualize Features
 
 * `plot.py`
 
@@ -146,16 +143,3 @@
   | `plot_orientations()` | ![orientations](notes/orientations.png) |
   |   `plot_matches()`    |      ![matches](notes/matches.png)      |
 
-###  4.2. Image Matching & Blending with Rotations
-
-* `other_utils.py`
-  * `ransac_with_rotation()`
-  * `blend_with_rotation()`
-    ![ransac_rt](notes/ransac_rt.png)
-
-### 4.3. Simple Image Blending
-
-- `other_utils.py`
-  - `blend()`
-
-### 
